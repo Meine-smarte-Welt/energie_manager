@@ -1,10 +1,17 @@
 🇩🇪 Deutsch · [🇬🇧 English](README.en.md) · [🇳🇱 Nederlands](README.nl.md)
 
+[![YouTube abonnieren](https://img.shields.io/badge/YouTube-Abonnieren-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-Folgen-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-Folgen-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-Folgen-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-Lesen-3b6642)](https://meinesmartewelt.de)
+[![Unterstützen](https://img.shields.io/badge/Unterst%C3%BCtzen-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
+
 # Energie Manager für Home Assistant
 
 Eine Dashboard-Karte für Energiefluss, PV-Erzeugung mit Solcast-Vergleich, Speicher, Strompreis und Monatsverlauf. Alle Sensoren wählst du im grafischen Karten-Editor aus, ohne YAML.
 
-> **Version 0.0.2.** Neu: experimentelle automatische Erkennung der Sensoren des Kostal Managers (standardmäßig ausgeblendet, ungeprüft). Die Karte und die Rechenlogik sind mit simulierten Daten getestet, **nicht** an einer echten Anlage und nicht mit echten Solcast-Daten. Siehe [Bekannte Einschränkungen](#bekannte-einschränkungen) und [EXPERIMENTELL.md](EXPERIMENTELL.md). Rückmeldungen sind ausdrücklich erwünscht.
+> **Version 0.0.3.** Experimentelles ist jetzt immer aktiv und nur gekennzeichnet; die Schalter dafür entfallen. Weiterhin ungeprüft: die automatische Erkennung der Sensoren des Kostal Managers. Die Karte und die Rechenlogik sind mit simulierten Daten getestet, **nicht** an einer echten Anlage und nicht mit echten Solcast-Daten. Siehe [Bekannte Einschränkungen](#bekannte-einschränkungen) und [EXPERIMENTELL.md](EXPERIMENTELL.md). Rückmeldungen sind ausdrücklich erwünscht.
 
 <p>
   <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Meine-smarte-Welt&amp;repository=energie_manager&amp;category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Repository in Home Assistant öffnen" height="32"></a>
@@ -43,7 +50,7 @@ Eine Dashboard-Karte für Energiefluss, PV-Erzeugung mit Solcast-Vergleich, Spei
 
 1. *Einstellungen → Geräte & Dienste → Integration hinzufügen → Energie Manager*
 2. Optionen bestätigen (Update-Prüfung, maximale Monate im Verlauf)
-3. Die Karte wird automatisch als Lovelace-Ressource eingetragen. Im YAML-Modus trägst du sie selbst ein: URL `/energie_manager_files/energie-manager-card.js?v=0.0.2`, Typ *JavaScript-Modul*.
+3. Die Karte wird automatisch als Lovelace-Ressource eingetragen. Im YAML-Modus trägst du sie selbst ein: URL `/energie_manager_files/energie-manager-card.js?v=0.0.3`, Typ *JavaScript-Modul*.
 4. Dashboard bearbeiten → *Karte hinzufügen* → „Energie Manager“ → Sensoren im Editor auswählen
 5. Nach einem Update einmal den Browser neu laden (Strg+F5)
 
@@ -94,19 +101,14 @@ price_current: sensor.strompreis_aktuell
 | Zähler | `energy_pv`, `energy_import`, `energy_export`, `energy_home`, `energy_battery_charge`, `energy_battery_discharge` | Energiezähler in kWh mit state_class `total_increasing` für Tageswerte und Verlauf |
 | Preis | `price_current`, `price_min`, `price_avg`, `price_max`, `price_level`, `feed_in_tariff`, `feed_in_tariff_fixed` | Preissensoren, Einspeisevergütung (Sensor oder fester Wert in €/kWh) |
 | Darstellung | `title`, `show_title`, `zoom`, `show_stats`, `history_months`, `flow_threshold`, `read_only` | Titel, Zoom in %, Kennzahlen, Monate, Schwelle der Animation in W, nur lesen |
-| Experimentell | `show_experimental` | Experimentelle Funktionen einblenden (Standard aus, ungeprüft) |
 
 Leistungen werden in W, kW oder MW gelesen, Energien in Wh, kWh oder MWh. `read_only` blendet alle Bedienelemente zum Ändern aus.
 
 ## Automatische Erkennung (experimentell)
 
-Wenn Du den [Kostal Manager](https://github.com/meine-smarte-welt/kostal_manager) nutzt, kann der Energie Manager leere Sensorfelder der Karte selbst füllen. Das ist **ungeprüft** und standardmäßig ausgeschaltet (siehe [EXPERIMENTELL.md](EXPERIMENTELL.md)).
+Wenn Du den [Kostal Manager](https://github.com/meine-smarte-welt/kostal_manager) nutzt, kann der Energie Manager leere Sensorfelder der Karte selbst füllen. Das ist **ungeprüft**, aber seit 0.0.3 **immer aktiv** und mit dem Badge „Experimentell“ gekennzeichnet (siehe [EXPERIMENTELL.md](EXPERIMENTELL.md)). Es gibt keinen Schalter mehr. Wer eigene Sensoren einträgt, behält sie: Ein Eintrag im Karten-Editor gewinnt immer.
 
-**Einschalten (alle drei Schritte sind nötig):**
-
-1. *Geräte & Dienste → Energie Manager → Konfigurieren*: „Experimentelle Funktionen anzeigen“ und „Experimentell: Sensoren des Kostal Managers automatisch erkennen“ einschalten.
-2. Im Karten-Editor unter „Experimentell“ „Experimentelle Funktionen anzeigen (ungeprüft)“ einschalten.
-3. Browser neu laden (Strg+F5). Im Tab *Einstellungen* zeigt das Akkordeon „Automatische Erkennung“ die gefundene Zuordnung.
+**Rückmeldung:** Im Tab *Einstellungen* zeigt das Akkordeon „Automatische Erkennung“ die gefundene Zuordnung und das Badge. Mit dem grünen Haken meldest Du, dass es funktioniert, mit dem roten Kreuz einen Fehler. Danach verschwindet das Badge für diese Version.
 
 **Was erkannt wird:**
 
@@ -152,7 +154,7 @@ Beide haben das optionale Feld `entry_id`.
 
 ## Ereignisse
 
-Version 0.0.2 sendet keine Ereignisse.
+Version 0.0.3 sendet keine Ereignisse.
 
 ## Sensoren
 
@@ -174,8 +176,6 @@ Die Version steht an drei Stellen: *Zahnrad → App-Version* in der Karte, oben 
 |---|---|
 | Nach neuen Versionen auf GitHub suchen | An/aus |
 | Maximale Monate für den Verlauf | 6 bis 60, begrenzt die Anfragen der Karte |
-| Experimentelle Funktionen anzeigen | Hauptschalter für ungeprüfte Funktionen, Standard aus |
-| Experimentell: Sensoren des Kostal Managers automatisch erkennen | Nur mit Hauptschalter wirksam, Standard aus |
 
 *Neu konfigurieren* über das Drei-Punkte-Menü des Eintrags öffnet dieselben Felder.
 
@@ -187,9 +187,18 @@ Die Version steht an drei Stellen: *Zahnrad → App-Version* in der Karte, oben 
 - Die einzige Netzwerkverbindung nach außen ist die Versionsabfrage bei GitHub (abschaltbar). Es werden keine Daten von dir übertragen.
 - Zwei-Klick-Bestätigung beim Leeren des Zwischenspeichers.
 
+## Rückmeldung und Datenschutz
+
+- Rückmeldungen gehen an `https://feedback.meinesmartewelt.de/`. Gesendet wird **nur nach Deinem Klick** auf „Senden“ bzw. „Absenden“.
+- Der grüne Haken sendet Projekt, Version, Funktionsschlüssel und die Home-Assistant-Version. Das Fenster zeigt vorher genau diese Angaben.
+- Rotes Kreuz, „Rückmeldung geben“ und „Wunsch vorschlagen“ öffnen die Seite in einem Fenster. **Das Popup lädt erst nach einem Klick die Seite auf feedback.meinesmartewelt.de.** Dort kannst Du Text und Bilder hinzufügen.
+- Es werden keine Namen, Entitäts-IDs, Adressen oder Protokolle automatisch mitgeschickt.
+- Ob Du zu einer Funktion schon eine Rückmeldung gegeben hast, merkt sich Home Assistant in Deinen Benutzerdaten (`frontend/user_data`, Schlüssel `energie_manager_feedback`), nur für die aktuelle Version.
+- Tickets und Hilfe: [meinesmartewelt.de/meine-tickets](https://meinesmartewelt.de/meine-tickets).
+
 ## Bekannte Einschränkungen
 
-- **Ungeprüft an echter Hardware:** Version 0.0.2 wurde nicht an einer echten Anlage getestet. Getestet sind die Rechenlogik und die Karte mit simulierten Daten sowie der Import der Module gegen Home Assistant 2026.2.3. Nicht geprüft sind der Karten-Editor im echten Home-Assistant-Frontend, der automatische Lovelace-Eintrag und die Recorder-Abfragen mit echten Daten.
+- **Ungeprüft an echter Hardware:** Version 0.0.3 wurde nicht an einer echten Anlage getestet. Getestet sind die Rechenlogik und die Karte mit simulierten Daten sowie der Import der Module gegen Home Assistant 2026.2.3. Nicht geprüft sind der Karten-Editor im echten Home-Assistant-Frontend, der automatische Lovelace-Eintrag und die Recorder-Abfragen mit echten Daten.
 - **Automatische Erkennung (experimentell):** Nicht an einer echten Anlage und nicht zusammen mit einem laufenden Kostal Manager geprüft. Die Zuordnung der Kostal-Sensoren läuft über normalisierte Namen wie im Kostal Manager; ob das bei Deiner Installation und Sprache jeden Sensor trifft, ist ungeprüft. Das Vorzeichen von Netz- und Speicherleistung der Kostal-Integration ist ungeprüft; bei falscher Richtung hilft „Vorzeichen umkehren“ im Karten-Editor. Der Kostal Manager selbst ist ein Beta-Stand (1.0.0b1).
 - **Solcast:** Das Datenformat (`detailedForecast`, `detailedHourly`, Attribute je Site) folgt der Dokumentation von ha-solcast-solar und ist nicht gegen eine echte Installation geprüft.
 - **Tibber:** Der Entwickler nutzt Tibber nicht. Die Preisfunktion arbeitet mit beliebigen Sensoren, zeigt aber nur aktuelle Werte, keinen Preisverlauf.
@@ -211,6 +220,7 @@ Die Version steht an drei Stellen: *Zahnrad → App-Version* in der Karte, oben 
 
 ## Versionshistorie
 
+- **0.0.3:** Experimentelles ist immer aktiv und nur gekennzeichnet (Badge „Experimentell“ mit grünem Haken und rotem Kreuz, Rückmeldung an feedback.meinesmartewelt.de nur nach Klick, Liste im Tab Einstellungen). Entfallen sind die Optionen „Experimentelle Funktionen anzeigen“ und „Experimentell: Sensoren des Kostal Managers automatisch erkennen“, der Kartenschlüssel `show_experimental` und die Editor-Gruppe „Experimentell“; gespeicherte Werte werden ignoriert. Neu: Abschnitt „Meine smarte Welt“ in den Einstellungen, Abo- und Linktree-Hinweis in den Dialogen, Schaltflächen oben in der README.
 - **0.0.2:** Neu: experimentelle automatische Erkennung der Sensoren des Kostal Managers (Optionen „Experimentelle Funktionen anzeigen“ und „Experimentell: Sensoren des Kostal Managers automatisch erkennen“, im Karten-Editor die Gruppe „Experimentell“, im Tab Einstellungen die Akkordeons „Automatische Erkennung“ und „Experimentelle Funktionen“). Behoben: Die PV-Gesamtleistung (`pv_power`) fehlte in der Sensorliste und in der Zählung des Status-Akkordeons.
 - **0.0.1:** Erste Veröffentlichung.
 
@@ -222,11 +232,11 @@ Jede `.py`, `.js` und `.yaml` trägt in der ersten Zeile einen SHA-256-Hash des 
 |---|---|
 | `hacs.json` | `7e6bd5e1470416ea5aa7754bc2de451c006812341445adae657e298f7ec5242b` |
 | `custom_components/energie_manager/icons.json` | `4fe83cef322748803eb2069c89c027408330e6838dac3c05ee03022bf448fec4` |
-| `custom_components/energie_manager/manifest.json` | `b1b6a9c829becbcfcb58258bb20f0ca32a463c098afeac1e5fd180b73af0d5c7` |
-| `custom_components/energie_manager/strings.json` | `f2e6318a245b0741197f3cf64fc1ccf31b1ac5d40da4d52f5792afbdb00c0e36` |
-| `custom_components/energie_manager/translations/de.json` | `f2e6318a245b0741197f3cf64fc1ccf31b1ac5d40da4d52f5792afbdb00c0e36` |
-| `custom_components/energie_manager/translations/en.json` | `b5ee62542deb6978f5641efd404e9a4b107f68ad26f33523053bdbc437a0f5b2` |
-| `custom_components/energie_manager/translations/nl.json` | `6fdd54a2723aad5d4fb83560c2679997814e112338ab23dccf2f4ed7e3747001` |
+| `custom_components/energie_manager/manifest.json` | `78e1fc68f6c3edc388d6a841b6405a8803e61e59d40638d69270daa174590e20` |
+| `custom_components/energie_manager/strings.json` | `281ff5f48eefd37cd44b8665362fbbc8db0282eca11bdbe5c41086d52d4ab718` |
+| `custom_components/energie_manager/translations/de.json` | `281ff5f48eefd37cd44b8665362fbbc8db0282eca11bdbe5c41086d52d4ab718` |
+| `custom_components/energie_manager/translations/en.json` | `d86f002b198bd0e8cd6fb08ec6696f98b617b8978a24abb46b05967f2bc330a9` |
+| `custom_components/energie_manager/translations/nl.json` | `08a3b0e83e0de98704967d65bad2a68a2b868325d508641f315d430cbb39d6e0` |
 
 ## Lizenz
 

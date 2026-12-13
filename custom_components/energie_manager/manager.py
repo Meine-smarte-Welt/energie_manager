@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 97f7343f3f79f91444051ed42f23f4290b7db5834189831bce93a557b6162d25
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): c8e107aaebd97a2007dbad42c85cc59a538740670b7957f0162071fd1a1b6c7f
 """Zentrale Logik: Zustand, Zwischenspeicher und Langzeitwerte aus dem Recorder."""
 
 from __future__ import annotations
@@ -21,11 +21,8 @@ from . import autodetect, calc
 from .const import (
     ALLOWED_DOMAINS,
     CACHE_SECONDS,
-    CONF_EXP_PREFIX,
-    CONF_EXPERIMENTAL,
     CONF_MAX_HISTORY_MONTHS,
     CONF_UPDATE_CHECK,
-    DEFAULT_EXPERIMENTAL,
     DEFAULT_MAX_HISTORY_MONTHS,
     DEFAULT_UPDATE_CHECK,
     ENERGY_SLOTS,
@@ -86,24 +83,15 @@ class EnergieManager:
         )
         return int(value) if value else DEFAULT_MAX_HISTORY_MONTHS
 
-    @property
-    def experimental_master(self) -> bool:
-        return bool(self.entry.options.get(CONF_EXPERIMENTAL, DEFAULT_EXPERIMENTAL))
-
     def feature_active(self, feature: str) -> bool:
-        """Experimentelle Funktion aktiv? Nur wenn Hauptschalter und Einzelschalter an sind."""
-        return (
-            feature in EXPERIMENTAL_FEATURES
-            and self.experimental_master
-            and bool(self.entry.options.get(CONF_EXP_PREFIX + feature, False))
-        )
+        """Experimentelle Funktion aktiv? Seit 0.0.3 immer, solange sie in der Registry steht."""
+        return feature in EXPERIMENTAL_FEATURES
 
     def experimental_snapshot(self) -> dict[str, Any]:
         return {
-            "enabled": self.experimental_master,
             "count": len(EXPERIMENTAL_FEATURES),
             "features": {
-                key: {"enabled": self.feature_active(key), "since": meta["since"]}
+                key: {"enabled": True, "since": meta["since"]}
                 for key, meta in EXPERIMENTAL_FEATURES.items()
             },
         }
@@ -176,11 +164,7 @@ class EnergieManager:
 
     @callback
     def detect(self) -> dict[str, Any]:
-        """Sensoren des Kostal Managers erkennen (experimentell, sonst Fehler)."""
-        if not self.feature_active("autodetect"):
-            raise EnergieManagerError(
-                "experimental_disabled", "Experimentell, nicht aktiviert."
-            )
+        """Sensoren des Kostal Managers erkennen (experimentell, nur lesend)."""
         result = autodetect.detect(self.hass).as_dict()
         result["generated"] = dt_util.now().isoformat()
         return result

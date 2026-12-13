@@ -3,34 +3,26 @@
     "step": {
       "user": {
         "title": "Energie Manager einrichten",
-        "description": "Der Energie Manager stellt eine Dashboard-Karte bereit. Die Sensoren wählst du später im Karten-Editor aus. Hier legst du nur allgemeine Optionen fest.",
+        "description": "Der Energie Manager stellt eine Dashboard-Karte bereit. Die Sensoren wählst du später im Karten-Editor aus. Hier legst du nur allgemeine Optionen fest.\n\nGefällt dir die Integration? Abonniere den Kanal: {abo_url} · Unterstützen: {linktree_url}",
         "data": {
           "update_check": "Nach neuen Versionen auf GitHub suchen",
-          "max_history_months": "Maximale Monate für den Verlauf",
-          "experimental_enabled": "Experimentelle Funktionen anzeigen",
-          "exp_autodetect": "Experimentell: Sensoren des Kostal Managers automatisch erkennen"
+          "max_history_months": "Maximale Monate für den Verlauf"
         },
         "data_description": {
           "update_check": "Fragt beim Start und danach alle 12 Stunden bei GitHub nach der neuesten Version.",
-          "max_history_months": "Begrenzt, wie weit die Karte in die Langzeitstatistik zurückblickt (6 bis 60).",
-          "experimental_enabled": "Hauptschalter für ungeprüfte Funktionen. Aus: nichts Experimentelles erscheint oder läuft.",
-          "exp_autodetect": "Füllt leere Sensorfelder der Karte mit den passenden Sensoren des Kostal Managers. Ungeprüft. Wirkt nur mit dem Hauptschalter und dem Schalter „Experimentelle Funktionen anzeigen“ in der Karte."
+          "max_history_months": "Begrenzt, wie weit die Karte in die Langzeitstatistik zurückblickt (6 bis 60)."
         }
       },
       "reconfigure": {
         "title": "Energie Manager neu konfigurieren",
-        "description": "Der Energie Manager stellt eine Dashboard-Karte bereit. Die Sensoren wählst du später im Karten-Editor aus. Hier legst du nur allgemeine Optionen fest.",
+        "description": "Der Energie Manager stellt eine Dashboard-Karte bereit. Die Sensoren wählst du später im Karten-Editor aus. Hier legst du nur allgemeine Optionen fest.\n\nGefällt dir die Integration? Abonniere den Kanal: {abo_url} · Unterstützen: {linktree_url}",
         "data": {
           "update_check": "Nach neuen Versionen auf GitHub suchen",
-          "max_history_months": "Maximale Monate für den Verlauf",
-          "experimental_enabled": "Experimentelle Funktionen anzeigen",
-          "exp_autodetect": "Experimentell: Sensoren des Kostal Managers automatisch erkennen"
+          "max_history_months": "Maximale Monate für den Verlauf"
         },
         "data_description": {
           "update_check": "Fragt beim Start und danach alle 12 Stunden bei GitHub nach der neuesten Version.",
-          "max_history_months": "Begrenzt, wie weit die Karte in die Langzeitstatistik zurückblickt (6 bis 60).",
-          "experimental_enabled": "Hauptschalter für ungeprüfte Funktionen. Aus: nichts Experimentelles erscheint oder läuft.",
-          "exp_autodetect": "Füllt leere Sensorfelder der Karte mit den passenden Sensoren des Kostal Managers. Ungeprüft. Wirkt nur mit dem Hauptschalter und dem Schalter „Experimentelle Funktionen anzeigen“ in der Karte."
+          "max_history_months": "Begrenzt, wie weit die Karte in die Langzeitstatistik zurückblickt (6 bis 60)."
         }
       }
     },
@@ -43,18 +35,14 @@
     "step": {
       "init": {
         "title": "Energie Manager – Optionen",
-        "description": "Installierte Version: {version}\n{update_info}",
+        "description": "Installierte Version: {version}\n{update_info}\n\nGefällt dir die Integration? Abonniere den Kanal: {abo_url} · Unterstützen: {linktree_url}",
         "data": {
           "update_check": "Nach neuen Versionen auf GitHub suchen",
-          "max_history_months": "Maximale Monate für den Verlauf",
-          "experimental_enabled": "Experimentelle Funktionen anzeigen",
-          "exp_autodetect": "Experimentell: Sensoren des Kostal Managers automatisch erkennen"
+          "max_history_months": "Maximale Monate für den Verlauf"
         },
         "data_description": {
           "update_check": "Fragt beim Start und danach alle 12 Stunden bei GitHub nach der neuesten Version.",
-          "max_history_months": "Begrenzt, wie weit die Karte in die Langzeitstatistik zurückblickt (6 bis 60).",
-          "experimental_enabled": "Hauptschalter für ungeprüfte Funktionen. Aus: nichts Experimentelles erscheint oder läuft.",
-          "exp_autodetect": "Füllt leere Sensorfelder der Karte mit den passenden Sensoren des Kostal Managers. Ungeprüft. Wirkt nur mit dem Hauptschalter und dem Schalter „Experimentelle Funktionen anzeigen“ in der Karte."
+          "max_history_months": "Begrenzt, wie weit die Karte in die Langzeitstatistik zurückblickt (6 bis 60)."
         }
       }
     }

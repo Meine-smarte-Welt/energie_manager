@@ -3,34 +3,26 @@
     "step": {
       "user": {
         "title": "Set up Energy Manager",
-        "description": "Energy Manager provides a dashboard card. You pick the sensors later in the card editor. Here you only set general options.",
+        "description": "Energy Manager provides a dashboard card. You pick the sensors later in the card editor. Here you only set general options.\n\nLike this integration? Subscribe to the channel: {abo_url} · Support: {linktree_url}",
         "data": {
           "update_check": "Check GitHub for new versions",
-          "max_history_months": "Maximum months for the history",
-          "experimental_enabled": "Show experimental features",
-          "exp_autodetect": "Experimental: detect Kostal Manager sensors automatically"
+          "max_history_months": "Maximum months for the history"
         },
         "data_description": {
           "update_check": "Asks GitHub for the latest version at startup and every 12 hours afterwards.",
-          "max_history_months": "Limits how far back the card looks into the long-term statistics (6 to 60).",
-          "experimental_enabled": "Master switch for untested features. Off: nothing experimental appears or runs.",
-          "exp_autodetect": "Fills empty sensor fields of the card with the matching sensors of the Kostal Manager. Untested. Only works with the master switch and the card option \"Show experimental features\"."
+          "max_history_months": "Limits how far back the card looks into the long-term statistics (6 to 60)."
         }
       },
       "reconfigure": {
         "title": "Reconfigure Energy Manager",
-        "description": "Energy Manager provides a dashboard card. You pick the sensors later in the card editor. Here you only set general options.",
+        "description": "Energy Manager provides a dashboard card. You pick the sensors later in the card editor. Here you only set general options.\n\nLike this integration? Subscribe to the channel: {abo_url} · Support: {linktree_url}",
         "data": {
           "update_check": "Check GitHub for new versions",
-          "max_history_months": "Maximum months for the history",
-          "experimental_enabled": "Show experimental features",
-          "exp_autodetect": "Experimental: detect Kostal Manager sensors automatically"
+          "max_history_months": "Maximum months for the history"
         },
         "data_description": {
           "update_check": "Asks GitHub for the latest version at startup and every 12 hours afterwards.",
-          "max_history_months": "Limits how far back the card looks into the long-term statistics (6 to 60).",
-          "experimental_enabled": "Master switch for untested features. Off: nothing experimental appears or runs.",
-          "exp_autodetect": "Fills empty sensor fields of the card with the matching sensors of the Kostal Manager. Untested. Only works with the master switch and the card option \"Show experimental features\"."
+          "max_history_months": "Limits how far back the card looks into the long-term statistics (6 to 60)."
         }
       }
     },
@@ -43,18 +35,14 @@
     "step": {
       "init": {
         "title": "Energy Manager – options",
-        "description": "Installed version: {version}\n{update_info}",
+        "description": "Installed version: {version}\n{update_info}\n\nLike this integration? Subscribe to the channel: {abo_url} · Support: {linktree_url}",
         "data": {
           "update_check": "Check GitHub for new versions",
-          "max_history_months": "Maximum months for the history",
-          "experimental_enabled": "Show experimental features",
-          "exp_autodetect": "Experimental: detect Kostal Manager sensors automatically"
+          "max_history_months": "Maximum months for the history"
         },
         "data_description": {
           "update_check": "Asks GitHub for the latest version at startup and every 12 hours afterwards.",
-          "max_history_months": "Limits how far back the card looks into the long-term statistics (6 to 60).",
-          "experimental_enabled": "Master switch for untested features. Off: nothing experimental appears or runs.",
-          "exp_autodetect": "Fills empty sensor fields of the card with the matching sensors of the Kostal Manager. Untested. Only works with the master switch and the card option \"Show experimental features\"."
+          "max_history_months": "Limits how far back the card looks into the long-term statistics (6 to 60)."
         }
       }
     }

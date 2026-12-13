@@ -1,9 +1,7 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 0dd82a041dbb2c14f225771d7e19a3c543aba461bbeb2406da62a308f1c6b473
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 150b0484bff606532f5dde9bca104d81c6a70f7f46be7a61d1b1e0e3ed076ee1
 type: custom:energie-manager-card
 title: Energie
-# Experimentell: Sensoren des Kostal Managers werden automatisch erkannt.
-# Zusätzlich nötig: In den Optionen der Integration beide Experimentell-Schalter einschalten.
-show_experimental: true
+# Experimentell (seit 0.0.3 immer aktiv): Sensoren des Kostal Managers werden automatisch erkannt.
 # Alles, was du hier einträgst, hat Vorrang vor der Erkennung. Zum Beispiel:
 # battery_capacity: 10      # Speicherkapazität in kWh (wird nicht erkannt)
 # grid_invert: true         # falls das Vorzeichen der Netzleistung nicht stimmt

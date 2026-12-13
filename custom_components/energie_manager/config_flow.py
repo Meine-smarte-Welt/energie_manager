@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): df4ae37940b66bdaa6ffd8d783b5fc12b6e44f86080d1fe5c87a7a2c1c716ae0
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): a4527029915dcfafe9aa899b2bdda09307668fb7249a09fa294dc47df6b7c9c2
 """Einrichtung, Optionen und Neu-Konfigurieren."""
 
 from __future__ import annotations
@@ -16,19 +16,17 @@ from homeassistant.helpers.selector import (
 )
 
 from .const import (
-    CONF_EXP_PREFIX,
-    CONF_EXPERIMENTAL,
     CONF_MAX_HISTORY_MONTHS,
     CONF_UPDATE_CHECK,
-    DEFAULT_EXPERIMENTAL,
     DEFAULT_MAX_HISTORY_MONTHS,
     DEFAULT_UPDATE_CHECK,
     DOMAIN,
-    EXPERIMENTAL_FEATURES,
+    LINKTREE_URL,
     MAX_HISTORY_MONTHS,
     MIN_HISTORY_MONTHS,
     NAME,
     VERSION,
+    YOUTUBE_URL,
 )
 
 _UPDATE_TEXT = {
@@ -55,6 +53,10 @@ _UPDATE_TEXT = {
 }
 
 
+# Hinweis mit Abo-Link und Linktree (Regelwerk 12, 0.13); die URLs stehen nicht in den Übersetzungen.
+_HINT = {"abo_url": YOUTUBE_URL, "linktree_url": LINKTREE_URL}
+
+
 def _schema(defaults: dict[str, Any]) -> vol.Schema:
     return vol.Schema(
         {
@@ -73,17 +75,6 @@ def _schema(defaults: dict[str, Any]) -> vol.Schema:
                     mode=NumberSelectorMode.BOX,
                 )
             ),
-            vol.Required(
-                CONF_EXPERIMENTAL,
-                default=bool(defaults.get(CONF_EXPERIMENTAL, DEFAULT_EXPERIMENTAL)),
-            ): BooleanSelector(),
-            **{
-                vol.Required(
-                    CONF_EXP_PREFIX + feature,
-                    default=bool(defaults.get(CONF_EXP_PREFIX + feature, False)),
-                ): BooleanSelector()
-                for feature in EXPERIMENTAL_FEATURES
-            },
         }
     )
 
@@ -94,11 +85,6 @@ def _clean(user_input: dict[str, Any]) -> dict[str, Any]:
         CONF_MAX_HISTORY_MONTHS: int(
             user_input.get(CONF_MAX_HISTORY_MONTHS, DEFAULT_MAX_HISTORY_MONTHS)
         ),
-        CONF_EXPERIMENTAL: bool(user_input.get(CONF_EXPERIMENTAL, DEFAULT_EXPERIMENTAL)),
-        **{
-            CONF_EXP_PREFIX + feature: bool(user_input.get(CONF_EXP_PREFIX + feature, False))
-            for feature in EXPERIMENTAL_FEATURES
-        },
     }
 
 
@@ -118,7 +104,9 @@ class EnergieManagerConfigFlow(ConfigFlow, domain=DOMAIN):
             return self.async_create_entry(
                 title=NAME, data={}, options=_clean(user_input)
             )
-        return self.async_show_form(step_id="user", data_schema=_schema({}))
+        return self.async_show_form(
+            step_id="user", data_schema=_schema({}), description_placeholders=_HINT
+        )
 
     async def async_step_reconfigure(
         self, user_input: dict[str, Any] | None = None
@@ -129,7 +117,9 @@ class EnergieManagerConfigFlow(ConfigFlow, domain=DOMAIN):
                 entry, options=_clean(user_input)
             )
         return self.async_show_form(
-            step_id="reconfigure", data_schema=_schema(dict(entry.options))
+            step_id="reconfigure",
+            data_schema=_schema(dict(entry.options)),
+            description_placeholders=_HINT,
         )
 
     @staticmethod
@@ -167,5 +157,6 @@ class EnergieManagerOptionsFlow(OptionsFlow):
             description_placeholders={
                 "version": VERSION,
                 "update_info": self._update_info(),
+                **_HINT,
             },
         )

@@ -1,10 +1,17 @@
 🇩🇪 [Deutsch](README.md) · 🇬🇧 English · [🇳🇱 Nederlands](README.nl.md)
 
+[![Subscribe on YouTube](https://img.shields.io/badge/YouTube-Subscribe-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-Follow-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-Follow-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-Follow-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-Read-3b6642)](https://meinesmartewelt.de)
+[![Support](https://img.shields.io/badge/Support-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
+
 # Energy Manager for Home Assistant
 
 A dashboard card for energy flow, PV generation compared with the Solcast forecast, battery, electricity price and monthly history. You pick all sensors in the graphical card editor, no YAML needed.
 
-> **Version 0.0.2.** New: experimental automatic detection of the Kostal Manager's sensors (hidden by default, untested). The card and the calculation logic are tested with simulated data, **not** on a real installation and not with real Solcast data. See [Known limitations](#known-limitations) and [EXPERIMENTELL.md](EXPERIMENTELL.md) (in German). Feedback is very welcome.
+> **Version 0.0.3.** Experimental features are now always active and only marked; the switches for them are gone. Still untested: the automatic detection of the Kostal Manager's sensors. The card and the calculation logic are tested with simulated data, **not** on a real installation and not with real Solcast data. See [Known limitations](#known-limitations) and [EXPERIMENTELL.md](EXPERIMENTELL.md) (in German). Feedback is very welcome.
 
 ## Features
 
@@ -39,7 +46,7 @@ A dashboard card for energy flow, PV generation compared with the Solcast foreca
 
 1. *Settings → Devices & services → Add integration → Energie Manager*
 2. Confirm the options (update check, maximum months in the history)
-3. The card is added as a Lovelace resource automatically. In YAML mode add it yourself: URL `/energie_manager_files/energie-manager-card.js?v=0.0.2`, type *JavaScript module*.
+3. The card is added as a Lovelace resource automatically. In YAML mode add it yourself: URL `/energie_manager_files/energie-manager-card.js?v=0.0.3`, type *JavaScript module*.
 4. Edit dashboard → *Add card* → "Energie Manager" → pick sensors in the editor
 5. After an update reload the browser once (Ctrl+F5)
 
@@ -90,19 +97,14 @@ price_current: sensor.electricity_price
 | Meters | `energy_pv`, `energy_import`, `energy_export`, `energy_home`, `energy_battery_charge`, `energy_battery_discharge` | Energy meters in kWh with state_class `total_increasing` for daily values and history |
 | Price | `price_current`, `price_min`, `price_avg`, `price_max`, `price_level`, `feed_in_tariff`, `feed_in_tariff_fixed` | Price sensors, feed-in tariff (sensor or fixed value in €/kWh) |
 | Appearance | `title`, `show_title`, `zoom`, `show_stats`, `history_months`, `flow_threshold`, `read_only` | Title, zoom in %, key figures, months, animation threshold in W, read-only |
-| Experimental | `show_experimental` | Show experimental features (off by default, untested) |
 
 Power is read in W, kW or MW, energy in Wh, kWh or MWh. `read_only` hides all controls that change anything.
 
 ## Automatic detection (experimental)
 
-If you use the [Kostal Manager](https://github.com/meine-smarte-welt/kostal_manager), the Energy Manager can fill empty sensor fields of the card by itself. This is **untested** and switched off by default (see [EXPERIMENTELL.md](EXPERIMENTELL.md), in German).
+If you use the [Kostal Manager](https://github.com/meine-smarte-welt/kostal_manager), the Energy Manager can fill empty sensor fields of the card by itself. This is **untested**, but since 0.0.3 **always active** and marked with the "Experimentell" badge (see [EXPERIMENTELL.md](EXPERIMENTELL.md), in German). There is no switch any more. Sensors you enter yourself are kept: an entry in the card editor always wins.
 
-**Switch it on (all three steps are required):**
-
-1. *Devices & services → Energie Manager → Configure*: switch on "Show experimental features" and "Experimental: detect Kostal Manager sensors automatically".
-2. In the card editor, under "Experimentell", switch on "Experimentelle Funktionen anzeigen (ungeprüft)".
-3. Reload the browser (Ctrl+F5). In the *Settings* tab the accordion "Automatic detection" shows the mapping that was found.
+**Feedback:** In the *Settings* tab the accordion "Automatic detection" shows the mapping that was found and the badge. The green check mark reports that it works, the red cross a problem. After that the badge disappears for this version.
 
 **What is detected:**
 
@@ -148,7 +150,7 @@ Both have the optional field `entry_id`.
 
 ## Events
 
-Version 0.0.2 does not send any events.
+Version 0.0.3 does not send any events.
 
 ## Sensors
 
@@ -170,8 +172,6 @@ The version is shown in three places: *cog → App-Version* in the card, at the 
 |---|---|
 | Check GitHub for new versions | On/off |
 | Maximum months for the history | 6 to 60, limits the card's requests |
-| Show experimental features | Master switch for untested features, off by default |
-| Experimental: detect Kostal Manager sensors automatically | Only effective with the master switch, off by default |
 
 *Reconfigure* in the entry's three-dot menu opens the same fields.
 
@@ -183,9 +183,18 @@ The version is shown in three places: *cog → App-Version* in the card, at the 
 - The only outgoing network connection is the version query to GitHub (can be switched off). No data about you is transmitted.
 - Two-click confirmation when clearing the cache.
 
+## Feedback and privacy
+
+- Feedback goes to `https://feedback.meinesmartewelt.de/`. Something is sent **only after you click** "Send" or "Submit".
+- The green check mark sends the project, version, feature key and the Home Assistant version. The window shows exactly these details beforehand.
+- The red cross, "Give feedback" and "Suggest a wish" open the page in a window. **The popup only loads feedback.meinesmartewelt.de after a click.** There you can add text and images.
+- No names, entity IDs, addresses or logs are sent automatically.
+- Whether you already gave feedback on a feature is remembered by Home Assistant in your user data (`frontend/user_data`, key `energie_manager_feedback`), for the current version only.
+- Tickets and help: [meinesmartewelt.de/meine-tickets](https://meinesmartewelt.de/meine-tickets).
+
 ## Known limitations
 
-- **Not tested on real hardware:** version 0.0.2 has not been tested on a real installation. Tested are the calculation logic and the card with simulated data, and importing the modules against Home Assistant 2026.2.3. Not verified are the card editor in the real Home Assistant frontend, the automatic Lovelace entry and the recorder queries with real data.
+- **Not tested on real hardware:** version 0.0.3 has not been tested on a real installation. Tested are the calculation logic and the card with simulated data, and importing the modules against Home Assistant 2026.2.3. Not verified are the card editor in the real Home Assistant frontend, the automatic Lovelace entry and the recorder queries with real data.
 - **Automatic detection (experimental):** Not tested on a real installation and not together with a running Kostal Manager. The Kostal sensors are matched by normalized names, as in the Kostal Manager; whether that hits every sensor on your installation and language is untested. The sign of grid and battery power from the Kostal integration is untested; if the direction is wrong, use "Invert sign" in the card editor. The Kostal Manager itself is a beta (1.0.0b1).
 - **Solcast:** the data format (`detailedForecast`, `detailedHourly`, attributes per site) follows the ha-solcast-solar documentation and has not been checked against a real installation.
 - **Tibber:** the developer does not use Tibber. The price feature works with any sensor but shows current values only, no price curve.
@@ -207,6 +216,7 @@ The version is shown in three places: *cog → App-Version* in the card, at the 
 
 ## Version history
 
+- **0.0.3:** Experimental features are always active and only marked (badge "Experimentell" with green check mark and red cross, feedback to feedback.meinesmartewelt.de only after a click, list in the Settings tab). Removed: the options "Show experimental features" and "Experimental: detect Kostal Manager sensors automatically", the card key `show_experimental` and the editor group "Experimentell"; stored values are ignored. New: "Meine smarte Welt" section in the settings, subscribe and Linktree hint in the dialogs, buttons at the top of the README.
 - **0.0.2:** New: experimental automatic detection of the Kostal Manager's sensors (options "Show experimental features" and "Experimental: detect Kostal Manager sensors automatically", the group "Experimentell" in the card editor, the accordions "Automatic detection" and "Experimental features" in the Settings tab). Fixed: the total PV power (`pv_power`) was missing from the sensor list and from the count in the status accordion.
 - **0.0.1:** First release.
 

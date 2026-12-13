@@ -1,10 +1,17 @@
 🇩🇪 [Deutsch](README.md) · [🇬🇧 English](README.en.md) · 🇳🇱 Nederlands
 
+[![Abonneren op YouTube](https://img.shields.io/badge/YouTube-Abonneren-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-Volgen-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-Volgen-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-Volgen-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-Lezen-3b6642)](https://meinesmartewelt.de)
+[![Steunen](https://img.shields.io/badge/Steunen-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
+
 # Energie Manager voor Home Assistant
 
 Een dashboardkaart voor energiestroom, PV-opwekking vergeleken met de Solcast-prognose, batterij, stroomprijs en maandverloop. Alle sensoren kies je in de grafische kaarteditor, zonder YAML.
 
-> **Versie 0.0.2.** Nieuw: experimentele automatische herkenning van de sensoren van de Kostal Manager (standaard verborgen, niet getest). De kaart en de rekenlogica zijn getest met gesimuleerde gegevens, **niet** op een echte installatie en niet met echte Solcast-gegevens. Zie [Bekende beperkingen](#bekende-beperkingen) en [EXPERIMENTELL.md](EXPERIMENTELL.md) (in het Duits). Feedback is zeer welkom.
+> **Versie 0.0.3.** Experimentele functies zijn nu altijd actief en alleen gemarkeerd; de schakelaars daarvoor vervallen. Nog steeds niet getest: de automatische herkenning van de sensoren van de Kostal Manager. De kaart en de rekenlogica zijn getest met gesimuleerde gegevens, **niet** op een echte installatie en niet met echte Solcast-gegevens. Zie [Bekende beperkingen](#bekende-beperkingen) en [EXPERIMENTELL.md](EXPERIMENTELL.md) (in het Duits). Feedback is zeer welkom.
 
 ## Functies
 
@@ -39,7 +46,7 @@ Een dashboardkaart voor energiestroom, PV-opwekking vergeleken met de Solcast-pr
 
 1. *Instellingen → Apparaten & diensten → Integratie toevoegen → Energie Manager*
 2. Bevestig de opties (updatecontrole, maximaal aantal maanden in het verloop)
-3. De kaart wordt automatisch als Lovelace-resource toegevoegd. In YAML-modus voeg je haar zelf toe: URL `/energie_manager_files/energie-manager-card.js?v=0.0.2`, type *JavaScript-module*.
+3. De kaart wordt automatisch als Lovelace-resource toegevoegd. In YAML-modus voeg je haar zelf toe: URL `/energie_manager_files/energie-manager-card.js?v=0.0.3`, type *JavaScript-module*.
 4. Dashboard bewerken → *Kaart toevoegen* → "Energie Manager" → sensoren in de editor kiezen
 5. Laad de browser na een update één keer opnieuw (Ctrl+F5)
 
@@ -90,19 +97,14 @@ price_current: sensor.stroomprijs
 | Meters | `energy_pv`, `energy_import`, `energy_export`, `energy_home`, `energy_battery_charge`, `energy_battery_discharge` | Energiemeters in kWh met state_class `total_increasing` voor daggegevens en verloop |
 | Prijs | `price_current`, `price_min`, `price_avg`, `price_max`, `price_level`, `feed_in_tariff`, `feed_in_tariff_fixed` | Prijssensoren, terugleververgoeding (sensor of vaste waarde in €/kWh) |
 | Weergave | `title`, `show_title`, `zoom`, `show_stats`, `history_months`, `flow_threshold`, `read_only` | Titel, zoom in %, kerncijfers, maanden, drempel van de animatie in W, alleen-lezen |
-| Experimenteel | `show_experimental` | Experimentele functies tonen (standaard uit, niet getest) |
 
 Vermogen wordt gelezen in W, kW of MW, energie in Wh, kWh of MWh. `read_only` verbergt alle bedieningselementen die iets wijzigen.
 
 ## Automatische herkenning (experimenteel)
 
-Gebruik je de [Kostal Manager](https://github.com/meine-smarte-welt/kostal_manager), dan kan de Energie Manager lege sensorvelden van de kaart zelf vullen. Dit is **niet getest** en standaard uitgeschakeld (zie [EXPERIMENTELL.md](EXPERIMENTELL.md), in het Duits).
+Gebruik je de [Kostal Manager](https://github.com/meine-smarte-welt/kostal_manager), dan kan de Energie Manager lege sensorvelden van de kaart zelf vullen. Dit is **niet getest**, maar sinds 0.0.3 **altijd actief** en gemarkeerd met de badge "Experimentell" (zie [EXPERIMENTELL.md](EXPERIMENTELL.md), in het Duits). Er is geen schakelaar meer. Sensoren die je zelf invult blijven staan: een invoer in de kaarteditor wint altijd.
 
-**Inschakelen (alle drie stappen zijn nodig):**
-
-1. *Apparaten & diensten → Energie Manager → Configureren*: schakel "Experimentele functies tonen" en "Experimenteel: sensoren van de Kostal Manager automatisch herkennen" in.
-2. Schakel in de kaarteditor onder "Experimentell" "Experimentelle Funktionen anzeigen (ungeprüft)" in.
-3. Laad de browser opnieuw (Ctrl+F5). In het tabblad *Instellingen* toont het accordeon "Automatische herkenning" de gevonden toewijzing.
+**Feedback:** In het tabblad *Instellingen* toont het accordeon "Automatische herkenning" de gevonden toewijzing en de badge. Het groene vinkje meldt dat het werkt, het rode kruisje een probleem. Daarna verdwijnt de badge voor deze versie.
 
 **Wat wordt herkend:**
 
@@ -148,7 +150,7 @@ Beide hebben het optionele veld `entry_id`.
 
 ## Gebeurtenissen
 
-Versie 0.0.2 verstuurt geen gebeurtenissen.
+Versie 0.0.3 verstuurt geen gebeurtenissen.
 
 ## Sensoren
 
@@ -170,8 +172,6 @@ De versie staat op drie plaatsen: *tandwiel → App-versie* in de kaart, bovenaa
 |---|---|
 | Op GitHub naar nieuwe versies zoeken | Aan/uit |
 | Maximaal aantal maanden voor het verloop | 6 tot 60, beperkt de verzoeken van de kaart |
-| Experimentele functies tonen | Hoofdschakelaar voor niet geteste functies, standaard uit |
-| Experimenteel: sensoren van de Kostal Manager automatisch herkennen | Alleen werkzaam met de hoofdschakelaar, standaard uit |
 
 *Opnieuw configureren* in het menu met drie puntjes van de invoer opent dezelfde velden.
 
@@ -183,9 +183,18 @@ De versie staat op drie plaatsen: *tandwiel → App-versie* in de kaart, bovenaa
 - De enige uitgaande netwerkverbinding is de versievraag aan GitHub (uit te zetten). Er worden geen gegevens van jou verzonden.
 - Bevestiging met twee klikken bij het legen van de cache.
 
+## Feedback en privacy
+
+- Feedback gaat naar `https://feedback.meinesmartewelt.de/`. Er wordt **alleen na jouw klik** op "Verzenden" verstuurd.
+- Het groene vinkje stuurt project, versie, functiesleutel en de Home Assistant-versie. Het venster toont vooraf precies deze gegevens.
+- Het rode kruisje, "Feedback geven" en "Wens voorstellen" openen de pagina in een venster. **De pop-up laadt feedback.meinesmartewelt.de pas na een klik.** Daar kun je tekst en afbeeldingen toevoegen.
+- Er worden geen namen, entiteit-ID's, adressen of logboeken automatisch meegestuurd.
+- Of je al feedback over een functie hebt gegeven, onthoudt Home Assistant in je gebruikersgegevens (`frontend/user_data`, sleutel `energie_manager_feedback`), alleen voor de huidige versie.
+- Tickets en hulp: [meinesmartewelt.de/meine-tickets](https://meinesmartewelt.de/meine-tickets).
+
 ## Bekende beperkingen
 
-- **Niet getest op echte hardware:** versie 0.0.2 is niet getest op een echte installatie. Getest zijn de rekenlogica en de kaart met gesimuleerde gegevens, en het importeren van de modules tegen Home Assistant 2026.2.3. Niet gecontroleerd zijn de kaarteditor in de echte Home Assistant-frontend, de automatische Lovelace-invoer en de recorderverzoeken met echte gegevens.
+- **Niet getest op echte hardware:** versie 0.0.3 is niet getest op een echte installatie. Getest zijn de rekenlogica en de kaart met gesimuleerde gegevens, en het importeren van de modules tegen Home Assistant 2026.2.3. Niet gecontroleerd zijn de kaarteditor in de echte Home Assistant-frontend, de automatische Lovelace-invoer en de recorderverzoeken met echte gegevens.
 - **Automatische herkenning (experimenteel):** Niet getest op een echte installatie en niet samen met een draaiende Kostal Manager. De Kostal-sensoren worden gekoppeld via genormaliseerde namen, zoals in de Kostal Manager; of dat op jouw installatie en taal elke sensor raakt, is niet getest. Het teken van net- en batterijvermogen van de Kostal-integratie is niet getest; klopt de richting niet, gebruik dan "Teken omkeren" in de kaarteditor. De Kostal Manager zelf is een beta (1.0.0b1).
 - **Solcast:** het gegevensformaat (`detailedForecast`, `detailedHourly`, attributen per site) volgt de documentatie van ha-solcast-solar en is niet getoetst aan een echte installatie.
 - **Tibber:** de ontwikkelaar gebruikt Tibber niet. De prijsfunctie werkt met elke sensor, maar toont alleen huidige waarden, geen prijsverloop.
@@ -207,6 +216,7 @@ De versie staat op drie plaatsen: *tandwiel → App-versie* in de kaart, bovenaa
 
 ## Versiegeschiedenis
 
+- **0.0.3:** Experimentele functies zijn altijd actief en alleen gemarkeerd (badge "Experimentell" met groen vinkje en rood kruisje, feedback naar feedback.meinesmartewelt.de alleen na een klik, lijst in het tabblad Instellingen). Vervallen: de opties "Experimentele functies tonen" en "Experimenteel: sensoren van de Kostal Manager automatisch herkennen", de kaartsleutel `show_experimental` en de editorgroep "Experimentell"; opgeslagen waarden worden genegeerd. Nieuw: sectie "Meine smarte Welt" in de instellingen, abonneer- en Linktree-hint in de dialogen, knoppen bovenaan de README.
 - **0.0.2:** Nieuw: experimentele automatische herkenning van de sensoren van de Kostal Manager (opties "Experimentele functies tonen" en "Experimenteel: sensoren van de Kostal Manager automatisch herkennen", in de kaarteditor de groep "Experimentell", in het tabblad Instellingen de accordeons "Automatische herkenning" en "Experimentele functies"). Opgelost: het totale PV-vermogen (`pv_power`) ontbrak in de sensorlijst en in de telling van het statusaccordeon.
 - **0.0.1:** Eerste release.
 
